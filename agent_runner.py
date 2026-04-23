@@ -21,7 +21,10 @@ import time
 
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "/home/nn/.vscode-server/extensions/anthropic.claude-code-2.1.96-linux-x64/resources/native-binary/claude")
 RCA_MODEL = os.environ.get("RCA_MODEL", "qwen3.5-plus")
-CODING_PLAN_BASE_URL = "https://coding.dashscope.aliyuncs.com/apps/anthropic"
+CODING_PLAN_BASE_URL = os.environ.get(
+    "ANTHROPIC_BASE_URL_OVERRIDE",
+    "https://coding.dashscope.aliyuncs.com/apps/anthropic",
+)
 TIMEOUT = int(os.environ.get("CLAUDE_TIMEOUT", "1800"))
 # 预拷贝的干净数据目录（只含白名单 parquet，无答案文件）
 CLEAN_DATA_BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
